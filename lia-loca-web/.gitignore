@@ -1,0 +1,10 @@
+# Node / Vercel
+node_modules/
+.vercel/
+.env
+.DS_Store
+**/*.psd
+**/*.ai
+**/*.sketch
+**/*.zip
+

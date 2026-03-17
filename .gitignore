@@ -1,0 +1,20 @@
+# Secrets
+.env
+backend/.env
+
+# Test
+backend/test_mongo.go
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Deps
+backend/go.sum
+
+# Logs
+*.log

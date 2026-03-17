@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+
+      - DB_PORT=5432
+      - DB_USER=lia_loca_user
+      - DB_PASSWORD=lia_loca_password
+      - DB_NAME=lia_loca_db
+      - JWT_SECRET=your_jwt_secret_here
+    depends_on:
+      - db
+    networks:
+      - lia-loca-network
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=lia_loca_user
+      - POSTGRES_PASSWORD=lia_loca_password
+      - POSTGRES_DB=lia_loca_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - lia-loca-network
+
+volumes:
+  postgres_data:
+
+networks:
+  lia-loca-network:
+    driver: bridge
